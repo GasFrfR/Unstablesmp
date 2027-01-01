@@ -1,3 +1,4 @@
+
 name: Build UnstableArena Plugin
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -19,11 +21,21 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build plugin
-        run: mvn -B clean package
+      - name: Find and build plugin
+        run: |
+          POM_PATH=$(find . -name pom.xml -not -path '*/.git/*' -print -quit)
+
+          if [ -z "$POM_PATH" ]; then
+            echo "ERROR: Could not find pom.xml"
+            exit 1
+          fi
+
+          echo "Found project: $POM_PATH"
+          mvn -B -f "$POM_PATH" clean package
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: UnstableArena-Plugin
-          path: target/UnstableArena-1.1.0.jar
+          path: '**/target/*.jar'
+          if-no-files-found: error
