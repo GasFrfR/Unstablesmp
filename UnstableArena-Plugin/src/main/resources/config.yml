@@ -1,0 +1,19 @@
+# UnstableArena settings for Paper 1.21.11
+arena-world: unstable_arena
+arena-created: false
+crystal-pads-created: false
+max-enemies: 10
+max-teammates: 5
+
+bots:
+  # Install Citizens to enable true player-shaped NPCs with skins.
+  use-citizens-player-npcs: true
+  npc-speed: 1.18
+
+# Minecraft Java account names used as the player-NPC skins (Citizens required).
+# Change these values if the creator's current Minecraft username is different.
+skins:
+  wemmbu: Wemmbu
+  parrot: ParrotX2
+  spoke: SpokeIsHere
+  flamefrags: FlameFrags

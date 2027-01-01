@@ -1,0 +1,20 @@
+name: UnstableArena
+version: 1.1.0
+main: com.unstablearena.UnstableArenaPlugin
+api-version: '1.21'
+softdepend: [Citizens]
+author: OpenAI
+description: Unstable SMP inspired arena with combat bots, squads, and creator-inspired kits.
+commands:
+  spawn:
+    description: Open the Unstable Arena battle setup menu.
+    usage: /spawn
+    permission: unstablearena.play
+  fightstop:
+    description: Stop your current Unstable Arena battle.
+    usage: /fightstop
+    permission: unstablearena.play
+permissions:
+  unstablearena.play:
+    description: Allows players to use the Unstable Arena.
+    default: true
