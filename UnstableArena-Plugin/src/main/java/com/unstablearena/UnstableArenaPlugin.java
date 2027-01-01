@@ -746,6 +746,15 @@ public final class UnstableArenaPlugin extends org.bukkit.plugin.java.JavaPlugin
         return head;
     }
 
+    /** Applies a creator/player head to the equipped-mob fallback when Citizens is unavailable. */
+    private void equipFallbackHead(Zombie zombie, String skinName) {
+        if (zombie == null || skinName == null || skinName.isBlank()) {
+            return;
+        }
+        zombie.getEquipment().setHelmet(createPlayerHead(skinName));
+        zombie.getEquipment().setHelmetDropChance(0.0f);
+    }
+
     private void equipBot(LivingEntity bot, boolean ally, int index, BotStyle style, String skinName) {
         Material helmet = ally ? Material.DIAMOND_HELMET : Material.NETHERITE_HELMET;
         Material chest = ally ? Material.DIAMOND_CHESTPLATE : Material.NETHERITE_CHESTPLATE;
